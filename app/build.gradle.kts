@@ -15,7 +15,7 @@ tasks.getByName<KotlinCompile>("compileKotlin") {
     compilerOptions.jvmTarget = JvmTarget.fromTarget("17")
 }
 
-setOf("mock").forEach { issuer ->
+setOf("mock", "real").forEach { issuer ->
     sourceSets.create(issuer) {
         kotlin.srcDirs("src/main/kotlin")
     }

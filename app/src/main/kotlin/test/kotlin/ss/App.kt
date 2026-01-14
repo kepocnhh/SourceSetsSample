@@ -1,5 +1,6 @@
 package test.kotlin.ss
 
 fun main() {
-    println("Hello SourceSetsSample!")
+    val times: Times = FinalTimes
+    println("now: ${times.now()}")
 }

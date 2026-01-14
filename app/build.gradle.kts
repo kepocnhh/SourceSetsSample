@@ -15,7 +15,18 @@ tasks.getByName<KotlinCompile>("compileKotlin") {
     compilerOptions.jvmTarget = JvmTarget.fromTarget("17")
 }
 
-tasks.register<JavaExec>("run") {
-    classpath(sourceSets["main"].runtimeClasspath)
-    mainClass = "test.kotlin.ss.AppKt"
+setOf("mock").forEach { issuer ->
+    sourceSets.create(issuer) {
+        kotlin.srcDirs("src/main/kotlin")
+    }
+    tasks.getByName<JavaCompile>("compile${issuer.replaceFirstChar(Char::titlecase)}Java") {
+        targetCompatibility = "17"
+    }
+    tasks.getByName<KotlinCompile>("compile${issuer.replaceFirstChar(Char::titlecase)}Kotlin") {
+        compilerOptions.jvmTarget = JvmTarget.fromTarget("17")
+    }
+    tasks.register<JavaExec>("run${issuer.replaceFirstChar(Char::titlecase)}") {
+        classpath(sourceSets[issuer].runtimeClasspath)
+        mainClass = "test.kotlin.ss.AppKt"
+    }
 }

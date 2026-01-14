@@ -14,3 +14,8 @@ tasks.getByName<JavaCompile>("compileJava") {
 tasks.getByName<KotlinCompile>("compileKotlin") {
     compilerOptions.jvmTarget = JvmTarget.fromTarget("17")
 }
+
+tasks.register<JavaExec>("run") {
+    classpath(sourceSets["main"].runtimeClasspath)
+    mainClass = "test.kotlin.ss.AppKt"
+}

@@ -1,6 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 repositories {
     google()
     mavenCentral()
@@ -12,21 +9,20 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.21"
 }
 
+fun String.ufc(): String {
+    return replaceFirstChar(Character::toTitleCase)
+}
+
 setOf("mock", "real").forEach { issuer ->
     sourceSets.create(issuer) {
         kotlin.srcDirs("src/main/kotlin")
-        compileClasspath += sourceSets["main"].compileClasspath
     }
-    tasks.register<JavaExec>("run${issuer.replaceFirstChar(Char::titlecase)}") {
-        classpath(sourceSets[issuer].runtimeClasspath)
-        mainClass = "test.kotlin.ss.AppKt"
+    configurations {
+        getByName("${issuer}Implementation").extendsFrom(getByName("implementation"))
     }
-}
-
-compose.desktop {
-    application {
+    tasks.register<JavaExec>("run${issuer.ufc()}") {
+        classpath = sourceSets[issuer].runtimeClasspath
         mainClass = "test.kotlin.ss.AppKt"
-        nativeDistributions.packageName = rootProject.name
     }
 }
 

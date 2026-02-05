@@ -6,8 +6,10 @@ import androidx.compose.ui.window.application
 
 fun main() {
     val times: Times = FinalTimes
+    val logger: Logger = FinalLogger
     val now = times.now()
-    println("now: $now")
+    logger.debug("now: $now")
+    logger.warning("error: test")
     application {
         Window(onCloseRequest = ::exitApplication) {
             BasicText(text = "now: $now")

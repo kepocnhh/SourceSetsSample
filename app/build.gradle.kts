@@ -13,16 +13,22 @@ fun String.ufc(): String {
     return replaceFirstChar(Character::toTitleCase)
 }
 
-setOf("mock", "real").forEach { issuer ->
-    sourceSets.create(issuer) {
-        kotlin.srcDirs("src/main/kotlin")
+val buildType = "debug"
+val productFlavors = mapOf("specifics" to "mock")
+
+sourceSets {
+    getByName("main") {
+        kotlin.srcDirs("src/$buildType/kotlin")
+        productFlavors.forEach { (_, name) ->
+            kotlin.srcDirs("src/$name/kotlin")
+        }
     }
-    configurations {
-        getByName("${issuer}Implementation").extendsFrom(getByName("implementation"))
-    }
-    tasks.register<JavaExec>("run${issuer.ufc()}") {
-        classpath = sourceSets[issuer].runtimeClasspath
-        mainClass = "test.kotlin.ss.AppKt"
+}
+
+compose.desktop {
+    application {
+        mainClass = "test.kotlin.ss.AppKt" // todo
+        nativeDistributions.packageName = rootProject.name
     }
 }
 

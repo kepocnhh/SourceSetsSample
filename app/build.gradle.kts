@@ -9,17 +9,17 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.21"
 }
 
-fun String.ufc(): String {
-    return replaceFirstChar(Character::toTitleCase)
+val flavors: Map<String, String> = mapOf(
+    "buildType" to "debug",
+    "specifics" to "mock",
+).mapValues { (dimension, value) ->
+    properties[dimension]?.toString() ?: value
 }
 
-val buildType = "debug"
-val productFlavors = mapOf("specifics" to "mock")
 
 sourceSets {
     getByName("main") {
-        kotlin.srcDirs("src/$buildType/kotlin")
-        productFlavors.forEach { (_, name) ->
+        flavors.forEach { (_, name) ->
             kotlin.srcDirs("src/$name/kotlin")
         }
     }
